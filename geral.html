@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS - Dashboard</title>
+    <title>Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="bonitinho.css">
 </head>
@@ -16,7 +16,7 @@
             <div>
                 <div class="sidebar-logo">
                     <div class="logo-inner">
-                        <div class="logo-badge">N</div>
+                         <img src="assets/logo-s-fundo.png" alt="" class="logo-badge">
                         <div class="logo-text-group">
                             <span class="logo-title">NEXUS</span>
                         </div>
@@ -38,7 +38,7 @@
 
                 <span class="sidebar-section-title">NAVEGAÇÃO</span>
                 <nav class="sidebar-nav">
-                    <a href="geral.html" class="nav-item active" title="Visão geral">
+                    <a href="geral.html" class="nav-item active" title="Visão geral" aria-current="page">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
                         <span>Visão geral</span>
                     </a>
@@ -61,6 +61,10 @@
                     <a href="relatorios.html" class="nav-item" title="Relatórios">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 18v-2"/><path d="M12 18v-6"/><path d="M16 18v-4"/></svg>
                         <span>Relatórios</span>
+                    </a>
+                    <a href="config-gerente.html" class="nav-item" title="Configurações">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.33 1.82V22a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 8.6 20a1.65 1.65 0 0 0-1.82-.33l-.08.03a2 2 0 1 1-1.42-3.42l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1.82-.33H2a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4 8.6a1.65 1.65 0 0 0 .33-1.82l-.03-.08A2 2 0 1 1 7.72 5.28l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .33-1.82V2a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15.4 4a1.65 1.65 0 0 0 1.82.33l.08-.03a2 2 0 1 1 1.42 3.42l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.38.35.73.6 1a1.65 1.65 0 0 0 1.82.33H22a2 2 0 1 1 0 4h-.09A1.65 1.65 0 0 0 20 15.4Z"/></svg>
+                        <span>Configurações</span>
                     </a>
                 </nav>
             </div>
@@ -85,11 +89,11 @@
                     <span>Investimentos</span> / <span class="current-crumb">Visão geral</span>
                 </div>
                 <div class="topbar-actions">
-                    <button class="icon-btn" title="Ajuda">
-                        <img src="Icones/duvida.png" alt="Ajuda" class="icon-help">
+                    <button class="icon-btn" type="button" title="Ajuda" onclick="window.location.href='ajuda.html'">
+                        <img src="Icones/ask.png" alt="Ajuda" class="icon-help">
                     </button>
                     <button class="icon-btn" title="Notificações">
-                        <img src="Icones/bell.svg" alt="Notificação" class="bell-icon">
+                        <img src="Icones/notifica.png" alt="Notificação" class="bell-icon">
                     </button>
 
                     <div class="user-profile-topbar">
@@ -112,8 +116,30 @@
                         <p class="section-desc">Acompanhe a saúde e a rentabilidade consolidada dos investimentos.</p>
                     </div>
                     <div class="filter-export-group">
-                        <div class="date-filter">
-                            <span>📅 01–30 set 2026</span>
+                        <div class="periodo-wrap">
+                            <button type="button" class="date-filter" id="btnPeriodo" aria-expanded="false" aria-haspopup="true">
+                                <img src="Icones/Vector.png" alt="" class="cal-icon">
+                                <span id="periodoLabel"></span>
+                                <span class="arrow-down">⌄</span>
+                            </button>
+
+                            <div class="periodo-pop" id="periodoPop" hidden>
+                                <span class="periodo-title">PERÍODO</span>
+                                <div class="periodo-presets">
+                                    <button type="button" data-preset="mes">Este mês</button>
+                                    <button type="button" data-preset="mesPassado">Mês passado</button>
+                                    <button type="button" data-preset="30d">Últimos 30 dias</button>
+                                    <button type="button" data-preset="90d">Últimos 90 dias</button>
+                                    <button type="button" data-preset="ano">Este ano</button>
+                                </div>
+                                <span class="periodo-title">PERSONALIZADO</span>
+                                <div class="periodo-custom">
+                                    <label>De <input type="date" id="dataInicio"></label>
+                                    <label>Até <input type="date" id="dataFim"></label>
+                                </div>
+                                <p class="periodo-erro" id="periodoErro" hidden>A data final precisa ser depois da inicial.</p>
+                                <button type="button" class="periodo-aplicar" id="periodoAplicar">Aplicar</button>
+                            </div>
                         </div>
                         <button id="btnExportar" class="btn-pink-solid">
                             <span>⬇</span> Exportar
@@ -329,6 +355,7 @@
     </div>
 
     <script src="funcionalidades.js"></script>
+    <script src="animacoes.js"></script>
 </body>
 
 </html>
